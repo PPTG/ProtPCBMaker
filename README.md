@@ -1,6 +1,22 @@
-# ProtPCBMaker
+<p align="center">
+  <img src="protpcb/web/icons/logo.svg" width="96" alt="ProtPCBMaker logo">
+</p>
 
-**Prototype PCBs with a galvo fiber laser: Gerber in, copper ablation out.**
+<h1 align="center">ProtPCBMaker</h1>
+
+<p align="center"><b>Prototype PCBs with a galvo fiber laser: Gerber in, copper ablation out.</b></p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/python-3.11%2B-38bdf8" alt="Python 3.11+">
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-2563eb" alt="Windows 10 / 11">
+  <img src="https://img.shields.io/badge/laser-BJJCZ%20LMC%20(EzCad2)-38bdf8" alt="BJJCZ LMC">
+  <img src="https://img.shields.io/badge/UI-English%20%7C%20Polski-2563eb" alt="English / Polski">
+</p>
+
+<p align="center">
+  <img src="docs/img/main-window.png" width="900" alt="Main window: profile panel, imported board, laser stages">
+</p>
 
 ProtPCBMaker is an all-in-one tool for making prototype printed circuit boards on a fiber galvo
 laser with a BJJCZ (JCZ / EzCad2) LMC controller. It imports Gerber and Excellon files from KiCad,
@@ -59,6 +75,25 @@ It runs as a small web server in the system tray, and the user interface opens i
 - **Export** of toolpaths to DXF (one layer per operation, for EzCad) and SVG.
 - **Login page** (default `pcb` / `pcb`) so the laser is not open to everyone on the network.
 - **Translations**: English and Polish; more languages can be added with one JSON file.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/img/heat-map.png" alt="Heat map of the copper to clear"><br>
+      <sub><b>Stage 2:</b> copper removal with heat map zones (narrow / medium / wide)</sub></td>
+    <td width="50%"><img src="docs/img/calibration-copper.png" alt="Copper test matrix"><br>
+      <sub><b>Copper test:</b> passes × power matrix, the result goes into the profile</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/img/lens-wizard.png" alt="Lens calibration wizard"><br>
+      <sub><b>Lens calibration wizard:</b> mark a pattern, measure eight distances, fit the correction</sub></td>
+    <td><img src="docs/img/import-details.png" alt="Import details"><br>
+      <sub><b>Gerber import:</b> layer roles detected from KiCad / EasyEDA files</sub></td>
+  </tr>
+</table>
+
+More in the [user manual](docs/MANUAL.md).
 
 ## Hardware
 
