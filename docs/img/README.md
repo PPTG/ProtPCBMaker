@@ -10,6 +10,7 @@ Both language versions of [MANUAL.md](../MANUAL.md) use these files. PNG, about 
 | `main-window.png`        | The whole program with a board, the profile panel open on the left   |
 | `import-details.png`     | Items → Import details after an import                               |
 | `profile-panel.png`      | The profile panel: profile select, buttons, tabs (Copper removal tab) |
+| `copper-removal.png`     | The Copper removal tab beside the stage 2 view                       |
 | `heat-map.png`           | Stage 2 selected, heat map zones and the legend                      |
 | `laser-panel.png`        | The Laser panel with 0. Preview and the four stages                  |
 | `calibration-copper.png` | Settings → Calibration → Copper test, with the preview matrix        |

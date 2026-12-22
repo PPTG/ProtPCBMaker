@@ -822,7 +822,7 @@ async function showZones() {
     legend.innerHTML = ["narrow", "medium", "wide"].map((n) =>
       `<span><i class="chip ${n}"></i>${zoneName(n)} ${Math.round(sum(n))} mm²` +
       (z.enabled ? ` · ${z[n].passes}% / ${z[n].power}%` : "") + "</span>").join("") +
-      (z.enabled ? "" : `<span>${t("(zones not used: CAM → Heat map)")}</span>`);
+      (z.enabled ? "" : `<span>${t("(zones off: Profile → Copper removal → Use the zones)")}</span>`);
     legend.classList.remove("hidden");
   });
 }

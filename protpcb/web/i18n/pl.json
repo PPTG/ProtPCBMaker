@@ -273,7 +273,6 @@
   "The laser marks numbered crosses at known positions. Then click their centres in the camera picture, in order (zoom with the wheel). From these points the camera picture is mapped onto the workspace, perspective included. Do not move the camera afterwards.": "Laser wypala ponumerowane krzyżyki w znanych miejscach. Potem kliknij po kolei ich środki na zdjęciu z kamery (kółko myszy przybliża). Z tych punktów obraz kamery jest przeliczany na współrzędne stołu, razem z perspektywą. Nie przesuwaj potem kamery.",
   "Undo": "Cofnij",
   "Wheel = zoom · right / middle drag = move · drag a point to correct it": "Kółko = przybliżenie · prawy / środkowy przycisk = przesuwanie · przeciągnij punkt, aby go poprawić",
-  "(zones not used: CAM → Heat map)": "(strefy nieużywane: CAM → Mapa cieplna)",
   "0 = off. One pass over the whole area with its own settings (e.g. another frequency)": "0 = wyłączone. Jedno przejście po całym obszarze z własnymi ustawieniami (np. inną częstotliwością)",
   "Areas that fit a circle of this diameter": "Obszary, w które mieści się koło o tej średnicy",
   "Cleaning pass every N passes": "Przejście czyszczące co N przejść",
@@ -471,5 +470,6 @@
   "Off: \"All stages\" skips the outline; the stage 3 button always cuts it": "Wyłączone: „Wszystkie etapy” pomijają obrys; przycisk etapu 3 zawsze go wycina",
   "Board as imported · camera check": "Płytka jak po imporcie · kontrola kamerą",
   "The boards alone, without toolpaths or the heat map: check the placement with the camera": "Same płytki, bez ścieżek lasera i mapy ciepła: sprawdź położenie kamerą",
-  "Opacity of the boards in the preview (stage 0), to see the camera through them": "Krycie płytek w podglądzie (etap 0), żeby widzieć przez nie obraz kamery"
+  "Opacity of the boards in the preview (stage 0), to see the camera through them": "Krycie płytek w podglądzie (etap 0), żeby widzieć przez nie obraz kamery",
+  "(zones off: Profile → Copper removal → Use the zones)": "(strefy wyłączone: Profil → Usuwanie miedzi → Używaj stref)"
 }

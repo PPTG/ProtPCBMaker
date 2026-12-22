@@ -306,6 +306,8 @@ job with such a pen is refused.
 
 Hatch-fills the copper to be removed.
 
+![Copper removal tab with stage 2 shown](img/copper-removal.png)
+
 - **Mode**:
   - `full` removes every bit of copper that is not part of the design, an exact copy of the
     Gerber (default);
@@ -321,7 +323,7 @@ Hatch-fills the copper to be removed.
   stay continuous; the extra passes go only where they are needed. The legend in the Laser panel
   shows the zones on the workspace.
 
-<!-- TODO screenshot: ![Heat map in stage 2](img/heat-map.png) -->
+![Heat map in stage 2](img/heat-map.png)
 
 #### Isolation
 
@@ -951,6 +953,8 @@ a zadanie z takimi ustawieniami jest odrzucane.
 
 Wypełnia szrafurą miedź do usunięcia.
 
+![Zakładka Usuwanie miedzi z widokiem etapu 2](img/copper-removal.png)
+
 - **Tryb**:
   - `full` usuwa całą miedź, która nie należy do projektu, czyli dokładna kopia Gerbera
     (domyślnie);
@@ -966,7 +970,7 @@ Wypełnia szrafurą miedź do usunięcia.
   Wszystkie strefy dostają pierwsze przejścia, więc linie są ciągłe; dodatkowe przejścia idą tylko
   tam, gdzie są potrzebne. Legenda w panelu Laser pokazuje strefy na obszarze roboczym.
 
-<!-- TODO screenshot: ![Mapa cieplna w etapie 2](img/heat-map.png) -->
+![Mapa cieplna w etapie 2](img/heat-map.png)
 
 #### Izolacja
 
