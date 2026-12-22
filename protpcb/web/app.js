@@ -1506,7 +1506,7 @@ const calib = {
 };
 const calibSpecForm = [
   { key: "operation", label: "Test parameters of", type: "select",
-    options: [["clear", "Clear (hatch)"], ["isolation", "Isolation"]] },
+    options: [["clear", "Copper removal (hatch)"], ["isolation", "Isolation"]] },
   { key: "row_param", label: "Rows vary", type: "select",
     options: [["power", "Power (%)"], ["frequency", "Frequency (kHz)"], ["speed", "Speed (mm/s)"],
               ["spacing", "Line pitch (mm)"], ["none", "Nothing (one row)"]] },

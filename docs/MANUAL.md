@@ -205,7 +205,7 @@ Roles come from Gerber X2 attributes when present, then from the naming rules of
 Altium and others, then from file extensions. **Items → Import details** shows the result.
 Unrecognised files are listed and ignored.
 
-<!-- TODO screenshot: ![Import details](img/import-details.png) -->
+![Import details](img/import-details.png)
 
 The board is centred in the laser field after import. A bottom-side board is mirrored, so it reads
 correctly when the board is turned over.
@@ -410,7 +410,7 @@ active, on a scrap of **the same laminate**.
 The row's value and the copper removed per pass (thickness / passes) are saved into the active
 profile, which is marked as calibrated. Other unsaved changes of the profile are saved with them.
 
-<!-- TODO screenshot: ![Copper test](img/calibration-copper.png) -->
+![Copper test](img/calibration-copper.png)
 
 #### Scale (Scale and lens)
 
@@ -851,7 +851,7 @@ Role biorą się z atrybutów Gerber X2, jeśli są, potem z reguł nazewnictwa 
 Altium i innych, na końcu z rozszerzeń plików. Wynik pokazuje **Elementy → Szczegóły importu**.
 Nierozpoznane pliki są wypisane i pominięte.
 
-<!-- TODO screenshot: ![Szczegóły importu](img/import-details.png) -->
+![Szczegóły importu](img/import-details.png)
 
 Po imporcie płytka jest wyśrodkowana w polu lasera. Płytka strony dolnej jest odbita, żeby była
 poprawna po odwróceniu laminatu.
@@ -1059,7 +1059,7 @@ na skrawku **tego samego laminatu**.
 Wartość wiersza i miedź usuwana na przejście (grubość / przejścia) zapisują się w aktywnym profilu,
 który dostaje oznaczenie skalibrowanego. Razem z nimi zapisują się inne niezapisane zmiany profilu.
 
-<!-- TODO screenshot: ![Test miedzi](img/calibration-copper.png) -->
+![Test miedzi](img/calibration-copper.png)
 
 #### Skala (Skala i soczewka)
 

@@ -93,7 +93,6 @@
   "Total": "Razem",
   "(1/{n} shown)": "(pokazano 1/{n})",
   "Test parameters of": "Testuj parametry",
-  "Clear (hatch)": "Usuwanie (szrafura)",
   "Rows vary": "Wiersze zmieniają",
   "Nothing (one row)": "Nic (jeden wiersz)",
   "Row values": "Wartości wierszy",
@@ -471,5 +470,6 @@
   "Board as imported · camera check": "Płytka jak po imporcie · kontrola kamerą",
   "The boards alone, without toolpaths or the heat map: check the placement with the camera": "Same płytki, bez ścieżek lasera i mapy ciepła: sprawdź położenie kamerą",
   "Opacity of the boards in the preview (stage 0), to see the camera through them": "Krycie płytek w podglądzie (etap 0), żeby widzieć przez nie obraz kamery",
-  "(zones off: Profile → Copper removal → Use the zones)": "(strefy wyłączone: Profil → Usuwanie miedzi → Używaj stref)"
+  "(zones off: Profile → Copper removal → Use the zones)": "(strefy wyłączone: Profil → Usuwanie miedzi → Używaj stref)",
+  "Copper removal (hatch)": "Usuwanie miedzi (szrafura)"
 }
