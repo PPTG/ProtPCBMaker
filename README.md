@@ -136,7 +136,8 @@ On Linux and macOS `%APPDATA%` becomes `~/.config`.
 
 ## Documentation
 
-The user manual is in [docs/MANUAL.md](docs/MANUAL.md).
+The user manual, in English and Polish, is in [docs/MANUAL.md](docs/MANUAL.md)
+(instrukcja obsługi po polsku: [docs/MANUAL.md#polish](docs/MANUAL.md#polish)).
 
 ## Architecture
 
