@@ -159,6 +159,15 @@ Developed and tested on:
 | Lens        | F-theta, 150 × 150 mm field, focal distance 184 mm          |
 | PC          | Windows 10 / 11, 64-bit                                     |
 
+My workstation around the laser:
+
+- **Enclosure**: a closed chamber built from aluminium profiles and dark polycarbonate panels.
+- **Work surface**: a 5 mm steel plate as the table top.
+- **PCB holder**: a sliding table that holds the board in the right position.
+- **Fume extraction**: an inline turbine fan with a 100 mm duct, keeping the chamber under negative
+  pressure.
+- **Eye protection**: I use the laser only with laser safety goggles on.
+
 These are only defaults. Field size, galvo scale, axes, lens terms and the source type and limits
 (Q-switched or MOPA, frequency and pulse-width range, rated power) are all set in
 **Settings → Laser**.
@@ -452,6 +461,14 @@ Program powstał i był testowany na:
 | Sterownik   | płyta BJJCZ LMC „USBLMCV2”, USB `9588:9899`                 |
 | Soczewka    | F-theta, pole 150 × 150 mm, ogniskowa 184 mm                |
 | Komputer    | Windows 10 / 11, 64-bit                                     |
+
+Moje stanowisko wokół lasera:
+
+- **Obudowa**: zamknięta komora z profili aluminiowych i ciemnego poliwęglanu.
+- **Blat**: stalowa formatka o grubości 5 mm.
+- **Uchwyt na PCB**: jeżdżący stolik, który utrzymuje płytkę w odpowiedniej pozycji.
+- **Wyciąg**: wentylator turbinowy z rurą o przekroju 100 mm, zapewniający podciśnienie w komorze.
+- **Ochrona oczu**: z lasera korzystam tylko w okularach ochronnych.
 
 To tylko wartości domyślne. Rozmiar pola, skalę galwo, osie, współczynniki soczewki oraz typ
 i zakresy źródła (Q-switch albo MOPA, zakres częstotliwości i szerokości impulsu, moc znamionowa)
