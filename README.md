@@ -102,6 +102,32 @@ It runs as a small web server in the system tray, and the user interface opens i
 
 More in the [user manual](docs/MANUAL.md).
 
+### Author's note
+
+After burning more than 50 PCBs with the laser I came to the conclusion that I was missing a good
+program: preparing the files for EzCad2 took a lot of time. That is where the idea came from, and
+thanks to what AI can do today, ProtPCBMaker was born. It parses the Gerber files automatically and
+takes heat maps into account, which speeds up the work, and the first prototype, enormously.
+
+A laser can burn even fine traces cleanly, although it takes practice and a lot of calibration:
+with EzCad it took me two weeks.
+
+My process looks like this:
+
+1. Burning the holes
+2. Ablating the traces
+3. Cutting the board out
+4. Covering the copper with UV solder mask and curing it with a UV lamp
+5. Burning the UV mask off the solder pads
+
+\* Two-layer boards need a symmetric jig that lets you turn the board over, and a symmetric board
+shape. Best turn the board over before the outline is cut.<br>
+\*\* The parameters have to be found for your own equipment.<br>
+\*\*\* My tests show that FR4 laminates differ too: a light green one ablates well, a darker one
+hardly at all.<br>
+\*\*\*\* Remember that FR4 is a toxic mix when you burn it. Do not do this if you are not aware of
+the risks!
+
 ### Hardware
 
 Developed and tested on:
@@ -349,6 +375,32 @@ Działa jako mały serwer WWW w zasobniku systemowym, a interfejs otwiera się w
 </table>
 
 Więcej w [instrukcji obsługi](docs/MANUAL.md#polish).
+
+### Od autora
+
+Po przepaleniu ponad 50 PCB laserem doszedłem do wniosku, że brakuje mi dobrego programu: proces
+przygotowania plików dla EzCada2 był czasochłonny. Stąd przyszedł pomysł na oprogramowanie, a dzięki
+dzisiejszym możliwościom AI powstał ProtPCBMaker. Uwzględnia mapy cieplne i automatycznie parsuje
+Gerbery, a to niesamowicie przyspiesza pracę i pierwszy prototyp.
+
+Laserem da się wypalić równo nawet drobne ścieżki, chociaż wymaga to wprawy i dużo kalibracji:
+z EzCadem zabrało mi to 2 tygodnie.
+
+W moim przypadku proces wygląda tak:
+
+1. Wypalanie otworów
+2. Ablacja ścieżek
+3. Wycinanie płytki
+4. Pokrywanie warstwy miedzi maską UV i utwardzanie lampą UV
+5. Wypalanie maski UV z padów lutowniczych
+
+\* Wypalanie płytek dwuwarstwowych wymaga symetrycznego „stolika” pozwalającego na obrót oraz
+symetrycznego kształtu płytki PCB. Najlepiej wykonać obrót przed wypaleniem obrysu.<br>
+\*\* Parametry trzeba dobrać według swojego sprzętu.<br>
+\*\*\* Z moich testów wynika, że laminaty FR4 też się różnią: jasnozielony daje się wypalać,
+ciemniejszy prawie w ogóle.<br>
+\*\*\*\* Pamiętaj, że FR4 to toksyczna mieszanka przy takiej zabawie. Nie rób tego, jeśli nie jesteś
+świadomy zagrożeń!
 
 ### Sprzęt
 
