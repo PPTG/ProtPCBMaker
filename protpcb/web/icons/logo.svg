@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#060c18" stroke="url(#g)" stroke-width="2.5"/>
+  <g stroke="url(#g)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 20h10l6 6v6"/>
+    <path d="M12 44h8l8-8"/>
+    <path d="M52 20h-8l-6 6"/>
+    <path d="M52 44h-12l-4-4"/>
+    <path d="M32 12v10"/>
+    <path d="M32 52v-8"/>
+  </g>
+  <rect x="24" y="24" width="16" height="16" rx="3" fill="url(#g)"/>
+  <g fill="#060c18"><circle cx="12" cy="20" r="2.2"/><circle cx="12" cy="44" r="2.2"/><circle cx="52" cy="20" r="2.2"/>
+    <circle cx="52" cy="44" r="2.2"/><circle cx="32" cy="12" r="2.2"/><circle cx="32" cy="52" r="2.2"/></g>
+  <g stroke="#7dd3fc" stroke-width="2.2" fill="none">
+    <circle cx="12" cy="20" r="2.8"/><circle cx="12" cy="44" r="2.8"/><circle cx="52" cy="20" r="2.8"/>
+    <circle cx="52" cy="44" r="2.8"/><circle cx="32" cy="12" r="2.8"/><circle cx="32" cy="52" r="2.8"/></g>
+</svg>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProtPCBMaker</title>
+<link rel="icon" href="/static/icons/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/login.css">
+</head>
+<body>
+<canvas id="pcb-canvas"></canvas>
+<main class="login">
+  <form id="login-form" class="card" autocomplete="on">
+    <div class="logo">
+      <img src="/static/icons/logo.svg" alt="" width="56" height="56">
+      <div>
+        <h1>ProtPCBMaker</h1>
+        <p class="tagline">Laser PCB prototyping</p>
+      </div>
+    </div>
+    <label>User<input id="username" name="username" autocomplete="username" required autofocus></label>
+    <label>Password<input id="password" name="password" type="password" autocomplete="current-password" required></label>
+    <div id="login-error" class="error" hidden>Wrong user name or password</div>
+    <button type="submit" id="login-btn">Log in</button>
+    <p id="login-hint" class="hint" hidden>Default login: pcb / pcb. Change it in Settings → Server.</p>
+  </form>
+</main>
+<script type="module" src="/static/login.js"></script>
+</body>
+</html>

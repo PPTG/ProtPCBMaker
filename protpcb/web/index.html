@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProtPCBMaker</title>
+<link rel="icon" href="/static/icons/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand"><img src="/static/icons/logo.svg" alt="" width="22" height="22">ProtPCBMaker</div>
+  <nav class="menubar">
+    <div class="menu">
+      <button class="menu-btn" data-icon="file">File</button>
+      <div class="menu-list">
+        <label class="menu-item" data-icon="upload" title="Import Gerber files or a zip archive">Import Gerber…<input id="import-files" type="file" multiple hidden
+          accept=".zip,.gbr,.ger,.gtl,.gbl,.gko,.gm1,.gml,.gts,.gbs,.drl,.xln,.txt,.exc,.nc,.cmp,.sol"></label>
+        <button class="menu-item" data-icon="folder" id="btn-import-path" title="Import a folder or zip by path on this computer">Import from path…</button>
+        <hr>
+        <button class="menu-item" data-icon="file-plus" id="btn-new" title="Clear the workspace">New</button>
+        <label class="menu-item" data-icon="folder" title="Open a .ppcb project">Open project…<input id="open-project" type="file" accept=".ppcb,.json" hidden></label>
+        <a class="menu-item" data-icon="save" id="btn-save" href="/api/project/download" title="Save the project as .ppcb">Save project</a>
+        <hr>
+        <a class="menu-item" data-icon="download" href="/api/export/dxf">Export toolpaths (DXF)</a>
+        <a class="menu-item" data-icon="download" href="/api/export/svg">Export toolpaths (SVG)</a>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" data-icon="eye">View</button>
+      <div class="menu-list">
+        <button class="menu-item" data-icon="fit" id="btn-fit">Fit view <kbd>F</kbd></button>
+        <label class="menu-item"><input type="checkbox" id="show-toolpaths"> Show toolpaths</label>
+        <label class="menu-item" title="The CAM settings of the active profile, at the left of the workspace"><input type="checkbox" id="show-profile"> Profile panel</label>
+        <label class="menu-item" title="Small window with the whole camera picture; click it for full screen"><input type="checkbox" id="show-cam-pip"> Camera preview window</label>
+      </div>
+    </div>
+    <button class="menu-btn" id="btn-profile" data-icon="sliders" title="Profile: every CAM setting of one laminate (opens the panel on the left)"><span id="profile-name">Profile</span><i id="profile-dirty" class="hidden" title="Unsaved changes">●</i></button>
+    <button class="menu-btn" data-icon="gear" data-win="settings" title="Language, laser, camera, server, calibration">Settings</button>
+  </nav>
+  <span class="grow"></span>
+  <div class="view-quick">
+    <label class="chk" title="Camera on / off and its opacity"><input type="checkbox" id="show-camera"><span data-icon="camera">Camera</span>
+      <input id="cam-opacity" class="mini-range" type="range" min="0" max="1" step="0.05" value="0.6"></label>
+    <label class="chk" title="Opacity of the boards in the preview (stage 0), to see the camera through them"><span data-icon="layers">Board</span>
+      <input id="board-opacity" class="mini-range" type="range" min="0" max="1" step="0.05" value="1"></label>
+  </div>
+  <div class="laser-quick">
+    <span id="laser-badge" class="badge">laser: ?</span>
+    <button id="btn-stop" class="danger" data-icon="stop" title="Stop framing / abort marking (Esc)">STOP</button>
+    <button id="btn-logout" class="icon-btn" data-icon="logout" title="Log out"></button>
+  </div>
+</header>
+
+<main>
+  <aside id="profile-panel" class="hidden">
+    <div class="prof-head">
+      <select id="prof-select" title="Active profile"></select>
+      <button id="prof-close" class="icon-btn" data-icon="close" title="Close the panel"></button>
+    </div>
+    <div class="prof-actions">
+      <button id="prof-save" data-icon="save" title="Save the changes into this profile">Save</button>
+      <button id="prof-save-as" class="icon-btn" data-icon="copy" title="Save as a new profile…"></button>
+      <button id="prof-revert" class="icon-btn" data-icon="undo" title="Drop the unsaved changes"></button>
+      <button id="prof-rename" class="icon-btn" data-icon="edit" title="Rename the profile…"></button>
+      <button id="prof-delete" class="icon-btn" data-icon="trash" title="Delete the profile"></button>
+      <span id="prof-status" class="grow"></span>
+    </div>
+    <nav class="subtabs prof-tabs">
+      <button data-pane="general" data-icon="gear">General</button>
+      <button data-pane="clear" data-icon="layers">Copper removal</button>
+      <button data-pane="isolation" data-icon="route">Isolation</button>
+      <button data-pane="drills" data-icon="drill">Holes</button>
+      <button data-pane="outline" data-icon="scissors">Outline</button>
+      <button data-pane="mask" data-icon="mask">Mask</button>
+    </nav>
+    <div class="prof-body" id="tab-cam">
+      <div class="pane" data-pane="general">
+        <div id="cam-info" class="op-info"></div>
+        <div id="cam-form-general"></div>
+        <div class="row">
+          <button id="btn-preview" class="primary">Compute toolpaths</button>
+        </div>
+        <div id="cam-stats"></div>
+      </div>
+      <div class="pane" data-pane="clear"><div id="cam-form-clear"></div></div>
+      <div class="pane" data-pane="isolation"><div id="cam-form-isolation"></div></div>
+      <div class="pane" data-pane="drills"><div id="cam-form-drills"></div></div>
+      <div class="pane" data-pane="outline"><div id="cam-form-outline"></div></div>
+      <div class="pane" data-pane="mask"><div id="cam-form-mask"></div></div>
+    </div>
+  </aside>
+  <section id="workspace-wrap">
+    <svg id="ws" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="grid-minor" width="1" height="1" patternUnits="userSpaceOnUse">
+          <path d="M1 0 L0 0 0 1" fill="none" class="grid-minor"/>
+        </pattern>
+        <pattern id="grid-major" width="10" height="10" patternUnits="userSpaceOnUse">
+          <rect width="10" height="10" fill="url(#grid-minor)"/>
+          <path d="M10 0 L0 0 0 10" fill="none" class="grid-major"/>
+        </pattern>
+      </defs>
+      <g id="view">
+        <g id="layer-camera"></g>
+        <rect id="grid" class="grid"/>
+        <rect id="field" class="field"/>
+        <path id="axes" class="axes"/>
+        <g id="layer-items"></g>
+        <g id="layer-zones"></g>
+        <g id="layer-toolpaths"></g>
+        <g id="layer-selection"></g>
+        <circle id="head" r="0.6" class="head" visibility="hidden"/>
+      </g>
+    </svg>
+    <div id="picker" class="hidden">
+      <div class="picker-bar">
+        <b id="picker-msg"></b>
+        <span class="grow"></span>
+        <button id="pk-undo">Undo</button>
+        <button id="pk-skip" title="The cross is not visible in the picture">Skip this cross</button>
+        <button id="pk-photo" title="Take a new picture from the camera (points are kept)">New picture</button>
+        <button id="pk-rotate" title="Turn the picture like the workspace (saved as the camera rotation)">Rotate 90°</button>
+        <button id="pk-mirror" title="Mirror the picture (saved in the camera settings)">Mirror</button>
+        <button id="pk-fit">Fit</button>
+        <button id="pk-solve" class="primary">Calculate</button>
+        <button id="pk-cancel">Cancel</button>
+      </div>
+      <canvas id="picker-canvas"></canvas>
+      <div class="picker-help">Wheel = zoom · right / middle drag = move · drag a point to correct it</div>
+    </div>
+    <div id="cam-pip" class="hidden" title="Whole camera picture · click: full screen">
+      <div class="pip-bar"><span data-icon="camera">Camera</span><span class="grow"></span>
+        <button id="pip-full" class="icon-btn" data-icon="maximize" title="Full screen"></button>
+        <button id="pip-close" class="icon-btn" data-icon="close" title="Close"></button></div>
+      <div class="pip-view"><img id="cam-pip-img" alt=""></div>
+    </div>
+    <div id="cursor-pos"></div>
+    <div id="toast"></div>
+  </section>
+
+  <aside id="panel">
+    <nav class="tabs">
+      <button data-ptab="items" data-icon="layers">Items</button>
+      <button data-ptab="laser" data-icon="zap">Laser <i id="laser-dot"></i></button>
+    </nav>
+
+    <div class="ptab" id="tab-items">
+      <ul id="item-list" data-empty="No items. Import a Gerber set (folder, files or EasyEDA zip)."></ul>
+      <div id="props" class="hidden">
+        <h3>Selected item</h3>
+        <div class="form" id="props-form"></div>
+        <div class="row">
+          <button id="btn-center" data-icon="crosshair">Center in field</button>
+          <button id="btn-rot" data-icon="rotate">Rotate 90°</button>
+          <button id="btn-mirror" data-icon="flip">Mirror</button>
+        </div>
+        <h4>Duplicate / panelize</h4>
+        <div class="form">
+          <label>dx (mm)<input id="dup-dx" type="number" step="0.1" value="0"></label>
+          <label>dy (mm)<input id="dup-dy" type="number" step="0.1" value="0"></label>
+          <label>count<input id="dup-n" type="number" min="1" max="100" value="1"></label>
+        </div>
+        <div class="row">
+          <button id="btn-dup" data-icon="copy">Duplicate</button>
+          <button id="btn-del" class="danger-outline" data-icon="trash">Delete</button>
+        </div>
+        <details><summary>Import details</summary><pre id="props-meta"></pre></details>
+      </div>
+      <p class="hint">Drag to move · drag ⟳ handle to rotate (Shift = 15° snap) · R / Shift+R rotate 90° ·
+        M mirror · arrows nudge (Shift ×10) · Del delete · Ctrl+D duplicate · wheel zoom · middle/right drag pan</p>
+    </div>
+
+    <section class="ptab" id="laser-dock">
+      <div class="laser-head">
+        <span><b id="laser-driver">?</b> · <span id="laser-conn">disconnected</span></span>
+        <span class="grow"><b id="laser-state">idle</b> <span id="laser-msg"></span></span>
+        <button id="btn-connect" class="laser-action" data-icon="plug">Connect</button>
+        <button id="btn-disconnect" class="laser-action" data-icon="unplug">Disconnect</button>
+      </div>
+      <div class="progress"><div id="laser-progress"></div></div>
+      <div class="laser-sub"><span id="laser-time"></span><span id="laser-error" class="error"></span></div>
+      <div class="row">
+        <label class="grow">Work on
+          <select id="laser-scope">
+            <option value="all">All visible items</option>
+            <option value="selected">Selected item</option>
+          </select></label>
+      </div>
+      <div class="row">
+        <button id="btn-frame-bbox" class="laser-action" data-icon="frame" title="Trace the bounding box with the red pointer until STOP">Frame box</button>
+        <button id="btn-frame-outline" class="laser-action" data-icon="outline" title="Trace the board outline with the red pointer until STOP">Frame outline</button>
+        <button id="btn-stop2" class="danger grow" data-icon="stop" title="Stop framing / abort marking (Esc)">STOP</button>
+      </div>
+      <div class="row">
+        <label class="grow">Profile<select id="laser-profile" title="Laminate profile: every CAM setting"></select></label>
+      </div>
+      <ol id="stages"></ol>
+      <div id="zone-legend" class="hidden"></div>
+      <p id="two-layer-hint" class="hint warn hidden">Two copper layers: cut the outline only after both sides are done (the board stays in the flip jig).</p>
+      <div class="row">
+        <button id="btn-run" class="laser-action" data-icon="play" title="Every enabled operation in stage order">All stages…</button>
+        <span class="hint">Esc = STOP. Wear laser safety glasses.</span>
+      </div>
+    </section>
+  </aside>
+</main>
+
+<!-- Settings opens in the middle over the dimmed program; the profile panel sits at the left of the workspace. -->
+<div id="win-backdrop" class="hidden"></div>
+
+<div class="window center hidden" id="win-settings">
+  <header><span class="win-title">Settings</span><button class="win-close" data-icon="close" title="Close"></button></header>
+  <nav class="subtabs">
+    <button data-pane="ui" data-icon="eye">Interface</button>
+    <button data-pane="laser" data-icon="zap">Laser</button>
+    <button data-pane="camera" data-icon="camera">Camera</button>
+    <button data-pane="server" data-icon="user">Server</button>
+    <button data-pane="calib" data-icon="crosshair">Calibration</button>
+  </nav>
+  <div class="win-body" id="tab-settings">
+    <div class="pane" data-pane="ui"><div id="settings-ui-form"></div></div>
+    <div class="pane" data-pane="laser"><div id="settings-laser-form"></div></div>
+    <div class="pane" data-pane="camera">
+      <div class="row">
+        <select id="cam-devices"><option value="">(refresh to list)</option></select>
+        <button id="btn-cam-refresh" data-icon="refresh">Refresh</button>
+        <button id="btn-cam-open" data-icon="camera">Open</button>
+        <button id="btn-cam-close" data-icon="close">Close</button>
+      </div>
+      <div class="row">
+        <label class="grow">Resolution<select id="cam-res"></select></label>
+        <button id="btn-cam-res-probe" title="Ask the camera which sizes it accepts (pauses the picture for a moment)">Check supported</button>
+      </div>
+      <div id="cam-actual" class="hint"></div>
+      <div id="cam-options-form"></div>
+      <h4>Camera view on the workspace (mm)</h4>
+      <div id="camcal-form"></div>
+      <p class="hint">Simple placement, used until the camera is calibrated with crosses (Settings → Calibration):
+        the workspace rectangle the camera picture covers.</p>
+    </div>
+    <div class="pane" data-pane="calib">
+      <p class="hint" id="calib-profile-line"></p>
+      <details class="calib-sec" data-sec="copper"><summary><span data-icon="layers">Copper test (profile)</span></summary>
+        <p class="hint" data-i18n>Mark a matrix of hatched squares on a scrap of the same laminate. Columns = number of passes,
+          rows = values of one parameter. Then click the <b>first square where the copper is completely gone</b>
+          (FR4 visible, not burnt). The parameters and the copper removed per pass are saved into the active profile.</p>
+        <div id="calib-form"></div>
+        <div class="row">
+          <button id="btn-calib-preview" data-icon="eye">Preview</button>
+          <button id="btn-calib-dxf" data-icon="download">Export DXF</button>
+          <button id="btn-calib-run" class="primary laser-action" data-icon="flame">Mark test…</button>
+        </div>
+        <div id="calib-grid"></div>
+        <div id="calib-result" class="hint"></div>
+      </details>
+      <details class="calib-sec" data-sec="scale"><summary><span data-icon="fit">Scale and lens</span></summary>
+        <div class="form">
+          <label>Test square (mm)<input id="sq-size" type="number" step="1" min="1" value="20"></label>
+          <span></span>
+          <label>Measured X (mm)<input id="sq-mx" type="number" step="0.05"></label>
+          <label>Measured Y (mm)<input id="sq-my" type="number" step="0.05"></label>
+        </div>
+        <details open><summary>Test square laser settings</summary><div id="sq-params"></div></details>
+        <div class="row">
+          <button id="btn-sq-frame" data-icon="frame">Frame square</button>
+          <button id="btn-sq-mark" class="laser-action" data-icon="flame">Mark square…</button>
+          <button id="btn-sq-apply" class="primary" data-icon="check">Apply correction</button>
+        </div>
+        <div id="scale-info" class="hint"></div>
+        <h4>Lens calibration wizard</h4>
+        <ol class="wizard">
+          <li><p data-i18n><b>Mark the pattern</b> on a flat scrap (anodised aluminium, card, painted metal), with the laser
+            settings of the test square above.</p>
+            <div class="row">
+              <label class="grow">Pattern size (mm)<input id="lens-size" type="number" step="10" min="10" value="100"></label>
+              <button id="btn-lens-frame" data-icon="frame">Frame</button>
+              <button id="btn-lens-mark" class="laser-action" data-icon="flame">Mark pattern…</button>
+            </div>
+          </li>
+          <li><p data-i18n><b>Measure it with a caliper</b>, centre of line to centre of line. The arrows point up (+Y) and right
+            (+X): lay the piece like the drawing. A distance you cannot reach (e.g. long diagonals) may stay empty.</p>
+            <div class="lens-measure">
+              <svg id="lens-drawing" viewBox="-70 -70 140 140" aria-hidden="true"></svg>
+              <div class="form" id="lens-inputs"></div>
+            </div>
+          </li>
+          <li><p data-i18n><b>Calculate and apply.</b> Then mark the pattern again and measure: repeat until the error is small.</p>
+            <div class="row">
+              <button id="btn-lens-solve" data-icon="crosshair">Calculate</button>
+              <button id="btn-lens-apply" class="primary" data-icon="check" disabled>Apply correction</button>
+            </div>
+            <div id="lens-result"></div>
+          </li>
+        </ol>
+        <h4 data-i18n>Lens distortion grid</h4>
+        <p class="hint" data-i18n>A grid over most of the field, with the same laser settings. Lines that bow or lean
+          show lens distortion: compare with the same grid from EzCad, switch the correction in Settings → Laser
+          and mark again.</p>
+        <div class="form">
+          <label>Grid size (mm)<input id="grid-size" type="number" step="10" min="10" value="140"></label>
+          <label>Cells per side<input id="grid-div" type="number" step="1" min="1" max="50" value="14"></label>
+        </div>
+        <div class="row">
+          <button id="btn-grid-frame" data-icon="frame">Frame grid</button>
+          <button id="btn-grid-mark" class="laser-action" data-icon="grid">Mark grid…</button>
+          <span id="grid-info" class="hint"></span>
+        </div>
+      </details>
+      <details class="calib-sec" data-sec="camera"><summary><span data-icon="camera">Camera calibration</span></summary>
+        <p class="hint" data-i18n>The laser marks numbered crosses at known positions. Then click their centres in the camera
+          picture, in order (zoom with the wheel). From these points the camera picture is mapped onto the workspace,
+          perspective included. Do not move the camera afterwards.</p>
+        <div id="camcal-cross-form"></div>
+        <details><summary>Laser settings of the crosses</summary><div id="camcal-pen"></div></details>
+        <div class="row">
+          <button id="btn-cc-frame" data-icon="frame">Frame crosses</button>
+          <button id="btn-cc-mark" class="laser-action" data-icon="flame">Mark crosses…</button>
+          <button id="btn-cc-pick" class="primary" data-icon="crosshair">Click the crosses…</button>
+          <button id="btn-cc-reset" class="danger-outline" data-icon="undo">Reset</button>
+        </div>
+        <div id="camcal-info" class="hint"></div>
+      </details>
+    </div>
+    <div class="pane" data-pane="server">
+      <div id="server-form"></div>
+      <h4>Login</h4>
+      <div class="form" id="auth-form">
+        <label>User<input id="auth-user" type="text" autocomplete="username"></label>
+        <label>Current password<input id="auth-current" type="password" autocomplete="current-password"></label>
+        <label>New password<input id="auth-new" type="password" autocomplete="new-password"></label>
+        <label>Repeat new password<input id="auth-repeat" type="password" autocomplete="new-password"></label>
+      </div>
+      <div class="row">
+        <button id="btn-auth-save" class="primary" data-icon="save">Change login</button>
+        <button id="btn-auth-logout" data-icon="logout">Log out</button>
+        <span id="auth-info" class="hint"></span>
+      </div>
+      <p class="hint">Settings are stored in %APPDATA%\ProtPCBMaker\config.json.</p>
+      <p class="hint" id="version"></p>
+    </div>
+  </div>
+</div>
+
+<dialog id="dlg-run">
+  <form method="dialog">
+    <h3 id="dlg-run-title">Start marking?</h3>
+    <div id="dlg-run-body"></div>
+    <p class="warn">The laser will fire. Check focus, alignment and wear safety glasses.</p>
+    <div class="row">
+      <button value="cancel">Cancel</button>
+      <button value="ok" class="primary" data-icon="flame">Fire laser</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

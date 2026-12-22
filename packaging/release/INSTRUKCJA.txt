@@ -1,0 +1,92 @@
+ProtPCBMaker - instalacja na komputerze z laserem
+==================================================
+
+Wymagania: Windows 10 lub 11, 64-bit. Python nie jest potrzebny.
+Laser: fiber z galwo, płyta BJJCZ / JCZ LMC (USB 9588:9899).
+
+Rozpakuj cały folder w dowolne miejsce (np. C:\ProtPCBMaker). Nie uruchamiaj z wnętrza zipa.
+
+
+KROK 0 - sprawdź, jaki sterownik ma teraz laser
+-----------------------------------------------
+Podłącz laser przez USB i włącz go. Uruchom:  0_Sprawdz_sterownik.bat
+Powinno pokazać urządzenie ze sterownikiem "Lmcv2u" (to sterownik EzCada).
+
+
+KROK 1 - zainstaluj sterownik WinUSB (Zadig)
+--------------------------------------------
+1. Zamknij EzCad (i LightBurn, jeśli jest uruchomiony).
+2. Uruchom:  1_Zainstaluj_sterownik_WinUSB.bat   (Windows zapyta o uprawnienia administratora)
+3. W Zadigu z listy rozwijanej wybierz urządzenie lasera.
+   Sprawdź, czy w polu USB ID jest:  9588  9899   <-- to musi się zgadzać!
+   (nazwa bywa różna, np. "USBLMCV2", "LMC" albo "Unknown Device")
+   Jeśli lista jest pusta ("0 devices"): menu Options -> List All Devices.
+4. Po prawej stronie zielonej strzałki ma być:  WinUSB
+5. Kliknij "Replace Driver" i poczekaj na komunikat o sukcesie (może to potrwać do minuty).
+6. Zamknij Zadiga.
+
+UWAGA: wybierz na pewno urządzenie 9588 9899. Zamiana sterownika na innym urządzeniu
+(mysz, klawiatura, dysk) może je wyłączyć.
+
+
+KROK 2 - test połączenia
+------------------------
+Uruchom:  2_Test_polaczenia_z_laserem.bat
+- Program połączy się z płytą, pokaże numer seryjny i przez 10 sekund narysuje czerwonym
+  wskaźnikiem kwadrat 20 x 20 mm na środku pola. Laser NIE strzela, to tylko czerwony pilot.
+- Jeśli się uda, program sam przełączy się na sterownik "jcz" (zamiast symulatora).
+- Sprawdź, czy kwadrat jest na środku i ma około 20 mm. Jeśli jest obrócony lub odbity,
+  zmienisz to później w Settings (Swap X/Y, Flip X, Flip Y).
+
+
+KROK 3 - parametry soczewki i czerwonego wskaźnika z EzCada
+-----------------------------------------------------------
+Przeciągnij na  3_Ustaw_parametry_z_EzCada.bat  plik z Twojego EzCada: folder plug, plik markcfgN
+(np. C:\EzCad2\plug\markcfg7), albo plik urządzenia LightBurn .lbzip. Możesz też uruchomić .bat
+i wpisać ścieżkę. Wczytuje pole soczewki, skalę i kierunek galwo oraz korektę czerwonego wskaźnika,
+potem rysuje kwadrat 20 mm z literą F.
+Bez EzCada ten krok pomiń: pole soczewki ustawisz w Ustawieniach, a skalę w kroku 4.
+- F musi być czytelne normalnie (nie w lustrze, nie obrócone) - patrząc tak, jak widzisz
+  ekran EzCada. Jeśli jest w lustrze/obrócone: Ustawienia -> Flip X / Flip Y / Swap X/Y.
+
+KROK 4 - sprawdzenie na wypalonym kwadracie (WAŻNE)
+--------------------------------------------------
+Czerwony wskaźnik i wiązka nie trafiają w to samo miejsce (stąd korekta z kroku 3).
+W programie: Ustawienia -> Kalibracja -> Skala i soczewka, na skrawku laminatu:
+  1. "Obrysuj kwadrat" - zaznacz flamastrem / zapamiętaj, gdzie jest czerwona ramka.
+  2. "Wypal kwadrat…" - porównaj: wypalony kwadrat powinien wypaść tam, gdzie była ramka.
+     Jeśli jest przesunięty: Ustawienia -> Pointer offset X/Y (o tyle mm, ile wynosi różnica).
+  3. Zmierz wypalony kwadrat suwmiarką; jeśli nie ma 20,0 mm, wpisz wymiary w
+     "Zmierzone X / Y" i "Zastosuj korektę" (albo 4_Kalibracja_skali.bat).
+
+KROK 5 - praca
+--------------
+Uruchom:  ProtPCBMaker\ProtPCBMaker.exe
+Ikona pojawi się w zasobniku obok zegara, a przeglądarka otworzy się sama
+(adres: http://127.0.0.1:8765).
+- Przy pierwszym uruchomieniu Windows SmartScreen może ostrzec (program bez podpisu):
+  "Więcej informacji" -> "Uruchom mimo to".
+- Wybierz profil laminatu (np. FR4-35um) przyciskiem profilu w górnym menu.
+- Ustawienia -> Kalibracja -> Test miedzi: wypal test na skrawku laminatu z TĄ SAMĄ grubością
+  miedzi i kliknij pierwszy kwadrat, gdzie miedź zeszła w całości (zapisze się w profilu).
+- Klawisz Esc oraz przycisk STOP zatrzymują laser natychmiast.
+
+
+POWRÓT DO EZCADA
+----------------
+Póki jest zainstalowany sterownik WinUSB, EzCad nie widzi lasera.
+Żeby wrócić:  Przywroc_sterownik_EzCad.bat   (jako administrator). Usuwa WinUSB; oryginalny
+sterownik Windows ma zwykle nadal w swoim magazynie sterowników. Jeśli go tam nie ma, skrypt zapyta
+o folder z plikiem Lmcv2u.inf z paczki sterowników dołączonej do lasera / EzCada (ProtPCBMaker
+nie zawiera sterownika producenta). Potem odłącz i podłącz USB.
+Do ProtPCBMakera wracasz, powtarzając KROK 1.
+
+Tryb awaryjny bez zmiany sterownika: w ProtPCBMakerze Plik -> Eksport ścieżek (DXF) i wypalanie w EzCadzie.
+
+
+PLIKI
+-----
+ProtPCBMaker\                 program
+sterowniki\zadig-2.9.exe      Zadig 2.9 (https://zadig.akeo.ie, podpisany przez Akeo Consulting)
+Logi programu:     %APPDATA%\ProtPCBMaker\protpcb.log
+Ustawienia:        %APPDATA%\ProtPCBMaker\config.json

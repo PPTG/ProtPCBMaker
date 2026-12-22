@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "protpcb"
+version = "0.1.0"
+description = "Prototype PCB maker for galvo fiber lasers (BJJCZ / EzCad2 LMC boards): Gerber in, copper ablation out."
+requires-python = ">=3.11"
+dependencies = [
+    "gerbonara>=1.6",
+    "shapely>=2.0",
+    "numpy>=1.26",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "python-multipart>=0.0.9",
+    "pystray>=0.19",
+    "pillow>=10",
+    "opencv-python>=4.9",
+    "pyusb>=1.2",
+    "libusb-package>=1.0",
+    "galvoplotter>=0.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+protpcb = "protpcb.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["protpcb*"]
+
+[tool.setuptools.package-data]
+protpcb = ["web/*", "web/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["with_login: run with the login required (off in other tests)"]
+filterwarnings = ["ignore:.*header statement found after end of header:SyntaxWarning", "ignore::DeprecationWarning:starlette"]
