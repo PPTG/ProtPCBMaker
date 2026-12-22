@@ -128,6 +128,26 @@ hardly at all.<br>
 \*\*\*\* Remember that FR4 is a toxic mix when you burn it. Do not do this if you are not aware of
 the risks!
 
+### Expected results
+
+These photos show a board I made with EzCad, before ProtPCBMaker existed: isolation contours
+burned around the traces. This is the quality to aim for. Under the microscope the grooves are
+even along their whole length, and at their bottom the green FR4 laminate is intact: the copper is
+gone, but the laminate is not burnt.
+
+<p align="center">
+  <img src="docs/img/results/board-ezcad.jpg" width="800" alt="Isolation contours burned with EzCad (phone photo)"><br>
+  <sub>Isolation contours burned with EzCad (phone photo)</sub>
+</p>
+
+<table>
+  <tr>
+    <td width="33%" align="center"><img src="docs/img/results/micro-traces.jpg" alt="Microscope: traces, green laminate in the grooves"><br><sub>Microscope: traces, green laminate in the grooves</sub></td>
+    <td width="33%" align="center"><img src="docs/img/results/micro-pads.jpg" alt="Microscope: pads"><br><sub>Microscope: pads</sub></td>
+    <td width="33%" align="center"><img src="docs/img/results/micro-via.jpg" alt="Microscope: via between traces"><br><sub>Microscope: via between traces</sub></td>
+  </tr>
+</table>
+
 ### Hardware
 
 Developed and tested on:
@@ -401,6 +421,26 @@ symetrycznego kształtu płytki PCB. Najlepiej wykonać obrót przed wypaleniem 
 ciemniejszy prawie w ogóle.<br>
 \*\*\*\* Pamiętaj, że FR4 to toksyczna mieszanka przy takiej zabawie. Nie rób tego, jeśli nie jesteś
 świadomy zagrożeń!
+
+### Oczekiwane rezultaty
+
+Zdjęcia pokazują płytkę, którą wypaliłem w EzCadzie, zanim powstał ProtPCBMaker: kontury izolacji
+wokół ścieżek. To jest jakość, do której warto dążyć. Pod mikroskopem rowki są równe na całej
+długości, a na ich dnie widać nienaruszony zielony laminat FR4: miedź zeszła, a laminat nie jest
+przypalony.
+
+<p align="center">
+  <img src="docs/img/results/board-ezcad.jpg" width="800" alt="Kontury izolacji wypalone w EzCadzie (zdjęcie telefonem)"><br>
+  <sub>Kontury izolacji wypalone w EzCadzie (zdjęcie telefonem)</sub>
+</p>
+
+<table>
+  <tr>
+    <td width="33%" align="center"><img src="docs/img/results/micro-traces.jpg" alt="Mikroskop: ścieżki, zielony laminat w rowkach"><br><sub>Mikroskop: ścieżki, zielony laminat w rowkach</sub></td>
+    <td width="33%" align="center"><img src="docs/img/results/micro-pads.jpg" alt="Mikroskop: pady"><br><sub>Mikroskop: pady</sub></td>
+    <td width="33%" align="center"><img src="docs/img/results/micro-via.jpg" alt="Mikroskop: przelotka między ścieżkami"><br><sub>Mikroskop: przelotka między ścieżkami</sub></td>
+  </tr>
+</table>
 
 ### Sprzęt
 
