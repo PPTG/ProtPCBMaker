@@ -41,6 +41,10 @@
 - When the server listens on the network (`0.0.0.0`), keep the login on: anyone who can open the
   page can fire the laser.
 
+> [!CAUTION]
+> ProtPCBMaker is a hobby project: you use it at your own risk. The author accepts no liability for
+> any damage or injury caused by using it, and the software comes without warranty.
+
 ---
 
 <a name="en-2"></a>
@@ -686,6 +690,10 @@ Fallback without the WinUSB driver: **File → Export toolpaths (DXF)** and mark
 - Każde wypalanie najpierw prosi o potwierdzenie (**Odpal laser**).
 - Gdy serwer nasłuchuje w sieci (`0.0.0.0`), nie wyłączaj logowania: każdy, kto otworzy stronę,
   może odpalić laser.
+
+> [!CAUTION]
+> ProtPCBMaker to projekt hobbystyczny: używasz go na własną odpowiedzialność. Autor nie ponosi
+> odpowiedzialności za szkody ani obrażenia wynikające z jego użycia, a program nie ma żadnej gwarancji.
 
 ---
 

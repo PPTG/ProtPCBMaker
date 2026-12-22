@@ -9,9 +9,19 @@ workspace and drives the laser directly over USB. There is no EzCad round trip.
 
 It runs as a small web server in the system tray, and the user interface opens in the browser.
 
-> **Laser safety.** A fiber marking laser is a Class 4 laser. Wear goggles rated for its wavelength
-> (1064 nm), never leave a running job alone, and extract the fumes: burning FR4 and solder mask
-> gives off toxic smoke. The software comes with no warranty (see [LICENSE](LICENSE)).
+> [!WARNING]
+> **Laser safety.** A fiber marking laser is a Class 4 laser. Its 1064 nm beam is invisible, and
+> even its reflections damage eyes. Wear goggles rated for 1064 nm, never leave a running job
+> alone, keep something to put out a fire at hand, and extract the fumes: burning FR4 and solder
+> mask gives off toxic smoke and dust.
+
+> [!CAUTION]
+> **Hobby project, use at your own risk.** ProtPCBMaker is a hobby project, not a certified
+> industrial product. It drives the laser directly, and a bug in it, a wrong setting or a
+> misunderstanding can burn the workpiece, damage the laser or its source, start a fire or hurt
+> someone. The author accepts no liability for any damage or injury caused by using it. The
+> software is provided "as is", without warranty of any kind (see [LICENSE](LICENSE)). It is not
+> made, endorsed or supported by BJJCZ, EzCad or the makers of your laser.
 
 ## Features
 
@@ -66,6 +76,13 @@ These are only defaults. Field size, galvo scale, axes, lens terms and the sourc
 **Settings → Laser**.
 
 ### USB driver
+
+> [!NOTE]
+> ProtPCBMaker does not ship or modify any vendor software. It talks to the board with the
+> open-source [galvoplotter](https://github.com/meerk40t/galvoplotter) library (MIT) over libusb,
+> through Microsoft's generic **WinUSB** driver. The board protocol was reverse-engineered by the
+> Balor and MeerK40t projects. Changing the driver is your decision; the original one can be put
+> back at any time.
 
 The JCZ driver talks to the board through libusb using
 [galvoplotter](https://github.com/meerk40t/galvoplotter). That needs the **WinUSB** driver on the
